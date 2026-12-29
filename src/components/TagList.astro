@@ -1,0 +1,46 @@
+---
+interface Props {
+  tags: string[];
+  label: string;
+}
+
+const { tags, label } = Astro.props;
+---
+
+<ul aria-label={label}>
+  {tags.map((tag) => <li>{tag}</li>)}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.2rem 0.65rem;
+    border-radius: 1rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  @media print {
+    ul {
+      gap: 0;
+    }
+
+    li {
+      padding: 0;
+      font-size: 1em;
+    }
+
+    li:not(:last-child)::after {
+      content: '·';
+      margin-inline: 0.4em;
+    }
+  }
+</style>

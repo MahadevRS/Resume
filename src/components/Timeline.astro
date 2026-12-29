@@ -1,0 +1,22 @@
+---
+import type { TimelineEntry } from '../data/resume';
+import TimelineItem from './TimelineItem.astro';
+
+interface Props {
+  entries: TimelineEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol>
+  {entries.map((entry) => <TimelineItem {...entry} />)}
+</ol>
+
+<style>
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

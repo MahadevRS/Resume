@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# This repo is public: never publish a PDF resume containing a phone number.
+*.pdf

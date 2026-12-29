@@ -1,0 +1,166 @@
+---
+import type { TimelineEntry } from '../data/resume';
+import TagList from './TagList.astro';
+
+type Props = TimelineEntry;
+
+const { title, organisation, start, end, summary, projects = [] } = Astro.props;
+---
+
+<li class:list={['item', { current: end === 'Present' }]}>
+  <p class="dates">{start} – <span>{end}</span></p>
+  <div class="body">
+    <h3>{title}</h3>
+    <p class="organisation">{organisation}</p>
+    {summary && <p class="summary">{summary}</p>}
+    {projects.map((project) => (
+      <article>
+        <h4>{project.name}</h4>
+        <ul>
+          {project.points.map((point) => <li>{point}</li>)}
+        </ul>
+        {project.tags && <TagList tags={project.tags} label={`${project.name} technologies`} />}
+      </article>
+    ))}
+  </div>
+</li>
+
+<style>
+  .item {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .dates {
+    padding-left: 1.75rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .current .dates span {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .body {
+    position: relative;
+    min-width: 0;
+    padding: 0 0 3rem 1.75rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .item:last-child .body {
+    padding-bottom: 0;
+  }
+
+  .body::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: calc(-0.45rem - 1px);
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .current .body::before {
+    background: var(--accent);
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  .organisation {
+    margin-top: 0.2rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .summary {
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+
+  article {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  h4 {
+    font-size: 1.05rem;
+  }
+
+  article ul {
+    list-style: disc;
+    margin: 0.75rem 0 1rem;
+    padding-left: 1.1rem;
+    color: var(--muted);
+  }
+
+  article ul:last-child {
+    margin-bottom: 0;
+  }
+
+  article li + li {
+    margin-top: 0.35rem;
+  }
+
+  article li::marker {
+    color: var(--accent);
+  }
+
+  @media (min-width: 48rem) {
+    .item {
+      grid-template-columns: 11rem 1fr;
+      gap: 1.75rem;
+    }
+
+    .dates {
+      padding-left: 0;
+      text-align: right;
+    }
+  }
+
+  @media print {
+    .item {
+      display: block;
+    }
+
+    .dates {
+      float: right;
+      padding: 0;
+    }
+
+    .body,
+    .item:last-child .body {
+      padding: 0 0 1rem;
+      border: 0;
+    }
+
+    .body::before {
+      display: none;
+    }
+
+    article {
+      margin-top: 0.6rem;
+      padding: 0;
+      border: 0;
+    }
+
+    article ul {
+      margin: 0.25rem 0;
+      padding-left: 1.6rem;
+    }
+
+    article li + li {
+      margin-top: 0;
+    }
+  }
+</style>

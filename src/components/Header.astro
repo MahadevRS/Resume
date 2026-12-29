@@ -1,0 +1,50 @@
+---
+const sections = ['About', 'Experience', 'Skills', 'Education', 'Contact'];
+---
+
+<header class="no-print">
+  <nav class="container" aria-label="Main">
+    <ul>
+      {sections.map((name) => <li><a href={`#${name.toLowerCase()}`}>{name}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  ul {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.9rem 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  @media (min-width: 40rem) {
+    ul {
+      justify-content: flex-end;
+      gap: 2rem;
+    }
+
+    a {
+      font-size: 0.95rem;
+    }
+  }
+</style>
