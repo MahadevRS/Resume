@@ -2,46 +2,52 @@
 import { links } from '../data/resume';
 ---
 
-<footer id="contact" class="no-print">
-  <div class="container">
-    <h2>Contact</h2>
-    <dl>
-      {links.map((link) => (
-        <div>
-          <dt>{link.label}</dt>
-          <dd><a href={link.href}>{link.text}</a></dd>
-        </div>
-      ))}
-    </dl>
-  </div>
+<footer id="contact" class="container no-print">
+  <h2>Let’s talk</h2>
+  <ul>
+    {links.map((link) => (
+      <li>
+        <a class="tile" href={link.href}>
+          <span>{link.label}</span>
+          {link.text}
+        </a>
+      </li>
+    ))}
+  </ul>
 </footer>
 
 <style>
   footer {
-    margin-top: 2rem;
-    padding-block: 3rem;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) 4rem;
   }
 
   h2 {
-    font-size: clamp(1.6rem, 4vw, 2.1rem);
-    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
   }
 
-  dl {
+  ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem 3rem;
-    margin: 1.5rem 0 0;
+    gap: 1rem;
   }
 
-  dt {
+  li {
+    flex: 1 1 17rem;
+  }
+
+  a {
+    display: block;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  span {
+    display: block;
     color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  dd {
-    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 </style>

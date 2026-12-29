@@ -5,34 +5,66 @@ import TagList from './TagList.astro';
 type Props = TimelineEntry;
 
 const { title, organisation, start, end, summary, projects = [] } = Astro.props;
+const current = end === 'Present';
+// Entries without projects have nothing to expand.
+const Wrapper = projects.length ? 'details' : 'div';
+const Heading = projects.length ? 'summary' : 'div';
 ---
 
-<li class:list={['item', { current: end === 'Present' }]}>
+<li class:list={['item', { current }]}>
   <p class="dates">{start} – <span>{end}</span></p>
-  <div class="body">
-    <h3>{title}</h3>
-    <p class="organisation">{organisation}</p>
+  <Wrapper open={projects.length > 0 && current ? true : undefined}>
+    <Heading class="heading">
+      <h3>{title}</h3>
+      <span class="organisation">{organisation}</span>
+      {projects.length > 0 && <span class="names no-print">{projects.map((project) => project.name).join(' · ')}</span>}
+    </Heading>
     {summary && <p class="summary">{summary}</p>}
-    {projects.map((project) => (
-      <article>
-        <h4>{project.name}</h4>
-        <ul>
-          {project.points.map((point) => <li>{point}</li>)}
-        </ul>
-        {project.tags && <TagList tags={project.tags} label={`${project.name} technologies`} />}
-      </article>
-    ))}
-  </div>
+    {projects.length > 0 && (
+      <div class="projects">
+        {projects.map((project) => (
+          <article class:list={['tile', { wide: project.points.length > 4 }]}>
+            <h4>{project.name}</h4>
+            <ul>
+              {project.points.map((point) => <li>{point}</li>)}
+            </ul>
+            {project.tags && <TagList tags={project.tags} label={`${project.name} technologies`} />}
+          </article>
+        ))}
+      </div>
+    )}
+  </Wrapper>
 </li>
 
 <style>
   .item {
-    display: grid;
-    gap: 0.4rem;
+    position: relative;
+    padding: 0 0 2.5rem calc(var(--rail) + 1.75rem);
+  }
+
+  .item:last-child {
+    padding-bottom: 0;
+  }
+
+  .item::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: calc(var(--rail) - 0.5rem);
+    z-index: 1;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .current::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent);
   }
 
   .dates {
-    padding-left: 1.75rem;
     color: var(--muted);
     font-size: 0.95rem;
     font-variant-numeric: tabular-nums;
@@ -43,41 +75,68 @@ const { title, organisation, start, end, summary, projects = [] } = Astro.props;
     font-weight: 700;
   }
 
-  .body {
+  .heading {
     position: relative;
-    min-width: 0;
-    padding: 0 0 3rem 1.75rem;
-    border-left: 2px solid var(--border);
+    display: block;
+    padding-right: 3.5rem;
   }
 
-  .item:last-child .body {
-    padding-bottom: 0;
+  summary.heading {
+    cursor: pointer;
   }
 
-  .body::before {
+  summary.heading::-webkit-details-marker {
+    display: none;
+  }
+
+  summary.heading::before,
+  summary.heading::after {
     content: '';
     position: absolute;
-    top: 0.3rem;
-    left: calc(-0.45rem - 1px);
-    width: 0.9rem;
-    height: 0.9rem;
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    background: var(--bg);
-  }
-
-  .current .body::before {
+    top: 1.2rem;
+    right: 0.7rem;
+    width: 1rem;
+    height: 2px;
     background: var(--accent);
   }
 
+  summary.heading::after {
+    rotate: 90deg;
+  }
+
+  details[open] > summary.heading::after {
+    rotate: 0deg;
+  }
+
+  summary.heading:hover h3 {
+    color: var(--accent);
+  }
+
   h3 {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .organisation,
+  .names {
+    display: block;
   }
 
   .organisation {
-    margin-top: 0.2rem;
+    margin-top: 0.15rem;
     color: var(--accent);
     font-weight: 600;
+  }
+
+  .names {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  details[open] .names {
+    display: none;
   }
 
   .summary {
@@ -85,31 +144,45 @@ const { title, organisation, start, end, summary, projects = [] } = Astro.props;
     color: var(--muted);
   }
 
+  .projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+
   article {
-    margin-top: 1.25rem;
-    padding: 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
+  .wide {
+    flex-basis: 100%;
   }
 
   h4 {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
 
   article ul {
-    list-style: disc;
-    margin: 0.75rem 0 1rem;
+    margin: 0.9rem 0 1.1rem;
     padding-left: 1.1rem;
     color: var(--muted);
+    list-style: disc;
   }
 
   article ul:last-child {
     margin-bottom: 0;
   }
 
-  article li + li {
-    margin-top: 0.35rem;
+  .wide ul {
+    columns: 20rem;
+    column-gap: 2.5rem;
+  }
+
+  article li {
+    margin-bottom: 0.4rem;
+    break-inside: avoid;
   }
 
   article li::marker {
@@ -117,50 +190,73 @@ const { title, organisation, start, end, summary, projects = [] } = Astro.props;
   }
 
   @media (min-width: 48rem) {
-    .item {
-      grid-template-columns: 11rem 1fr;
-      gap: 1.75rem;
-    }
-
     .dates {
-      padding-left: 0;
+      position: absolute;
+      top: 0.3rem;
+      left: 0;
+      width: 9rem;
       text-align: right;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    summary.heading::after {
+      transition: rotate 0.2s;
     }
   }
 
   @media print {
-    .item {
-      display: block;
+    .item,
+    .item:last-child {
+      padding: 0 0 0.9rem;
     }
 
-    .dates {
-      float: right;
-      padding: 0;
-    }
-
-    .body,
-    .item:last-child .body {
-      padding: 0 0 1rem;
-      border: 0;
-    }
-
-    .body::before {
+    .item::before,
+    summary.heading::before,
+    summary.heading::after {
       display: none;
     }
 
-    article {
-      margin-top: 0.6rem;
+    .dates {
+      position: static;
+      float: right;
+      width: auto;
+    }
+
+    /* Print every job in full, including collapsed ones. */
+    details::details-content {
+      content-visibility: visible;
+    }
+
+    .heading {
       padding: 0;
-      border: 0;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+    }
+
+    .projects {
+      display: block;
+      padding: 0;
+    }
+
+    article {
+      margin-top: 0.55rem;
     }
 
     article ul {
-      margin: 0.25rem 0;
+      margin: 0.2rem 0;
       padding-left: 1.6rem;
     }
 
-    article li + li {
-      margin-top: 0;
+    .wide ul {
+      columns: auto;
+    }
+
+    article li {
+      margin: 0;
     }
   }
 </style>

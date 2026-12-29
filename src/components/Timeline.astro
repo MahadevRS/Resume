@@ -15,8 +15,57 @@ const { entries } = Astro.props;
 
 <style>
   ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    --rail: 0.5rem;
+    position: relative;
+  }
+
+  /* ::before is the track, ::after fills it as the reader scrolls. */
+  ol::before,
+  ol::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0;
+    left: calc(var(--rail) - 1px);
+    width: 2px;
+    background: var(--border);
+  }
+
+  ol::after {
+    background: linear-gradient(var(--accent), var(--accent-2));
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  @media (min-width: 48rem) {
+    ol {
+      --rail: 10.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      ol::after {
+        /* Longhands on purpose: the minifier merges the shorthand into invalid CSS. */
+        animation-name: fill;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        /* Keeps the end of the line near the middle of the screen. */
+        animation-timeline: view(49%);
+      }
+    }
+  }
+
+  @keyframes fill {
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @media print {
+    ol::before,
+    ol::after {
+      display: none;
+    }
   }
 </style>

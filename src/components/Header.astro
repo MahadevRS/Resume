@@ -1,49 +1,87 @@
 ---
-const sections = ['About', 'Experience', 'Skills', 'Education', 'Contact'];
+import ThemeToggle from './ThemeToggle.astro';
+
+const sections = [
+  { label: 'Work', id: 'experience' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Education', id: 'education' },
+  { label: 'Contact', id: 'contact' },
+];
 ---
 
 <header class="no-print">
-  <nav class="container" aria-label="Main">
-    <ul>
-      {sections.map((name) => <li><a href={`#${name.toLowerCase()}`}>{name}</a></li>)}
-    </ul>
-  </nav>
+  <div class="bar container">
+    <a class="logo" href="#about" aria-label="MRS, back to top">MRS</a>
+    <nav aria-label="Main">
+      <ul>
+        {sections.map(({ label, id }) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
 </header>
 
 <style>
   header {
     position: sticky;
-    top: 0;
-    z-index: 1;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
+    top: 0.75rem;
+    z-index: 2;
+    margin-top: 0.75rem;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0.4rem 0.4rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  .logo {
+    background: var(--gradient);
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  nav {
+    margin-left: auto;
   }
 
   ul {
     display: flex;
-    justify-content: space-between;
-    list-style: none;
   }
 
-  a {
+  li a {
     display: block;
-    padding: 0.9rem 0;
+    padding: 0.5rem 0.35rem;
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
     text-decoration: none;
   }
 
-  a:hover {
-    color: var(--accent);
+  li a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 22rem) {
+    .bar {
+      padding-left: 0.4rem;
+    }
+
+    .logo {
+      display: none;
+    }
   }
 
   @media (min-width: 40rem) {
-    ul {
-      justify-content: flex-end;
-      gap: 2rem;
-    }
-
-    a {
+    li a {
+      padding-inline: 1rem;
       font-size: 0.95rem;
     }
   }

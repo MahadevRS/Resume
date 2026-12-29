@@ -16,15 +16,14 @@ const { tags, label } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    list-style: none;
   }
 
   li {
-    padding: 0.2rem 0.65rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
     border-radius: 1rem;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 0.82rem;
+    background: var(--surface-raised);
+    font-size: 0.85rem;
     font-weight: 500;
   }
 
@@ -35,6 +34,9 @@ const { tags, label } = Astro.props;
 
     li {
       padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
       font-size: 1em;
     }
 

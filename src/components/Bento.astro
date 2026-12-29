@@ -1,0 +1,146 @@
+---
+import { coreStack, education, experience, focus } from '../data/resume';
+import TagList from './TagList.astro';
+
+const [now] = experience;
+const path = [...experience, ...education].reverse();
+---
+
+<div class="bento container no-print">
+  <section class="tile now">
+    <h2>Now</h2>
+    <p class="title">{now.title}</p>
+    <p>{now.organisation}, since {now.start}</p>
+  </section>
+  <section class="tile">
+    <h2>Focus</h2>
+    <ul>
+      {focus.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+  <section class="tile stack">
+    <h2>Core stack</h2>
+    <TagList tags={coreStack} label="Core stack" />
+  </section>
+  <section class="tile path">
+    <h2>Career path</h2>
+    <ol>
+      {path.map((entry) => (
+        <li>
+          <span>{entry.start.split(' ')[1]}</span>
+          <strong>{entry.shortName}</strong>
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<style>
+  .bento {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 2rem;
+  }
+
+  h2 {
+    margin-bottom: 0.9rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .now {
+    border-color: transparent;
+    background: var(--gradient) border-box;
+    color: var(--on-accent);
+  }
+
+  .now h2 {
+    color: inherit;
+  }
+
+  .title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  li {
+    font-weight: 500;
+  }
+
+  .path ol {
+    display: flex;
+  }
+
+  .path li {
+    position: relative;
+    flex: 1 0 auto;
+    padding-top: 1.4rem;
+  }
+
+  .path li::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+  }
+
+  .path li:last-child {
+    flex: none;
+  }
+
+  .path li:last-child::before {
+    display: none;
+  }
+
+  .path strong {
+    font-size: clamp(0.85rem, 4vw, 1rem);
+  }
+
+  .path li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .path span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 40rem) {
+    .bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .now,
+    .path {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bento {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stack {
+      grid-row: span 2;
+    }
+
+    .path {
+      grid-column: span 3;
+    }
+  }
+</style>

@@ -7,6 +7,8 @@ export interface Project {
 export interface TimelineEntry {
   title: string;
   organisation: string;
+  /** Used in the career path tile. */
+  shortName: string;
   /** Display text, e.g. "May 2026". */
   start: string;
   end: string;
@@ -22,11 +24,16 @@ export interface SkillGroup {
 export const profile = {
   name: 'Mahadev R Saravad',
   role: 'SDE II · Full Stack Developer',
+  pitch: 'I build secure identity and full stack web platforms.',
   summary:
-    'I build web applications end to end with ASP.NET Core, React and SQL databases. My recent work covers identity and access management, single sign-on and cloud load testing. Before that I built enterprise, healthcare, HR and mobile products.',
+    'Full stack developer working end to end with ASP.NET Core, React and SQL databases. My recent work covers identity and access management, single sign-on and cloud load testing. Before that I built enterprise, healthcare, HR and mobile products.',
   description:
     'Resume of Mahadev R Saravad, SDE II and full stack developer working with ASP.NET Core, React, TypeScript and AWS.',
 };
+
+export const focus = ['Identity & access management', 'Single sign-on', 'Cloud load testing'];
+
+export const coreStack = ['ASP.NET Core', 'C#', 'React', 'TypeScript', 'Node.js', 'SQL Server', 'AWS', 'Material UI', 'REST APIs'];
 
 export const links = [
   { label: 'Email', text: 'mahadevrsaravad@gmail.com', href: 'mailto:mahadevrsaravad@gmail.com' },
@@ -40,6 +47,7 @@ export const experience: TimelineEntry[] = [
   {
     title: 'SDE II',
     organisation: 'Surya Fintech',
+    shortName: 'Surya',
     start: 'May 2026',
     end: 'Present',
     projects: [
@@ -68,8 +76,9 @@ export const experience: TimelineEntry[] = [
     ],
   },
   {
-    title: 'Software Engineer',
+    title: 'Senior Software Engineer',
     organisation: 'Softserve Global, Bangalore',
+    shortName: 'Softserve',
     start: 'May 2023',
     end: 'Apr 2026',
     projects: [
@@ -77,6 +86,7 @@ export const experience: TimelineEntry[] = [
         name: 'Operations Workbench',
         points: [
           'Developed budgeting and forecasting modules for enterprise project planning and financial analysis.',
+          'Centralized budgeting, forecasting and resource planning, giving projects clearer financial visibility.',
           'Built layered REST APIs with JWT-based authentication.',
           'Improved performance and stability through debugging, refactoring and better deployment workflows.',
         ],
@@ -96,6 +106,7 @@ export const experience: TimelineEntry[] = [
         points: [
           'Implemented onboarding, core HR, timesheet and asset management modules.',
           'Built backend services for employee data, attendance and performance tracking.',
+          'Improved authentication and session handling with modular microservice patterns.',
           'Supported migration from legacy HR systems to MERN-based microservices.',
         ],
         tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'PM2', 'Nginx'],
@@ -114,6 +125,7 @@ export const experience: TimelineEntry[] = [
   {
     title: 'Senior Engineer',
     organisation: 'Larsen & Toubro Limited, Construction',
+    shortName: 'L&T',
     start: 'Aug 2021',
     end: 'Apr 2023',
     projects: [
@@ -132,6 +144,7 @@ export const education: TimelineEntry[] = [
   {
     title: 'B.Tech in Civil Engineering',
     organisation: 'National Institute of Technology Karnataka (NITK), Surathkal',
+    shortName: 'NITK',
     start: 'Jul 2017',
     end: 'May 2021',
     summary: 'CGPA: 8.72 / 10',
